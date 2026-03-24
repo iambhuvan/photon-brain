@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>photon-brain</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 300px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f0f1a;
+      color: #e0e0ff;
+      padding: 16px;
+    }
+
+    h1 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #a0a0ff;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 90px;
+      background: #1a1a2e;
+      border: 1px solid #2a2a4a;
+      border-radius: 6px;
+      color: #e0e0ff;
+      font-size: 13px;
+      padding: 8px 10px;
+      resize: none;
+      outline: none;
+      font-family: inherit;
+    }
+    textarea:focus { border-color: #5050cc; }
+    textarea::placeholder { color: #5a5a8a; }
+
+    .tags {
+      margin-top: 8px;
+    }
+    .tags input {
+      width: 100%;
+      background: #1a1a2e;
+      border: 1px solid #2a2a4a;
+      border-radius: 6px;
+      color: #e0e0ff;
+      font-size: 12px;
+      padding: 6px 10px;
+      outline: none;
+      font-family: inherit;
+    }
+    .tags input:focus { border-color: #5050cc; }
+    .tags input::placeholder { color: #5a5a8a; }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    button {
+      flex: 1;
+      background: #2a2a5a;
+      border: none;
+      border-radius: 6px;
+      color: #e0e0ff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover { background: #3a3a7a; }
+    button.primary { background: #3a3acc; }
+    button.primary:hover { background: #5050ee; }
+
+    .status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #7070aa;
+      min-height: 16px;
+      text-align: center;
+    }
+    .status.ok   { color: #70cc70; }
+    .status.err  { color: #cc7070; }
+
+    hr {
+      border: none;
+      border-top: 1px solid #2a2a4a;
+      margin: 14px 0;
+    }
+
+    .settings label {
+      display: block;
+      font-size: 11px;
+      color: #7070aa;
+      margin-bottom: 4px;
+    }
+    .settings input {
+      width: 100%;
+      background: #1a1a2e;
+      border: 1px solid #2a2a4a;
+      border-radius: 6px;
+      color: #e0e0ff;
+      font-size: 12px;
+      padding: 6px 10px;
+      outline: none;
+      font-family: inherit;
+    }
+    .settings input:focus { border-color: #5050cc; }
+  </style>
+</head>
+<body>
+  <h1>🧠 photon-brain</h1>
+
+  <textarea id="note" placeholder="What do you want to remember?"></textarea>
+
+  <div class="tags">
+    <input id="tags" type="text" placeholder="tags (comma-separated, optional)" />
+  </div>
+
+  <div class="row">
+    <button id="btn-page">Save page</button>
+    <button class="primary" id="btn-save">Save note</button>
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <hr />
+
+  <div class="settings">
+    <label>Webhook secret (optional)</label>
+    <input id="secret" type="password" placeholder="PHOTON_WEBHOOK_SECRET" />
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

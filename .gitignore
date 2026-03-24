@@ -1,0 +1,31 @@
+# Dependencies
+node_modules
+bun.lock
+
+# Environment & secrets
+.env
+.env.*
+*.json
+!photon-brain/package.json
+!photon-brain/tsconfig.json
+!photon-brain/browser-extension/manifest.json
+
+# GCP credentials
+*-86c257d1fca9.json
+newproject-490100-86c257d1fca9.json
+
+# Brain data
+photon-brain/memory/*.db
+photon-brain/memory/*.db-shm
+photon-brain/memory/*.db-wal
+photon-brain/memory/*.db.json
+photon-brain/memory/*.db.json.bak
+photon-brain/scheduler-state.json
+photon-brain/terminal-sessions.json
+photon-brain/terminal-mode.json
+
+# Claude Code
+.claude/
+
+# macOS
+.DS_Store

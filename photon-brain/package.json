@@ -1,0 +1,27 @@
+{
+  "name": "photon-brain",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun run index.ts",
+    "dev": "bun run --watch index.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@cherrystudio/mac-system-ocr": "^0.2.7",
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@mozilla/readability": "^0.6.0",
+    "@photon-ai/imessage-kit": "^2.1.2",
+    "@xenova/transformers": "^2.17.2",
+    "google-auth-library": "^10.6.2",
+    "jsdom": "^29.0.1",
+    "node-ical": "^0.25.6",
+    "nodejs-whisper": "^0.2.9"
+  }
+}
